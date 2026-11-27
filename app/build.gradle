@@ -1,0 +1,31 @@
+plugins {
+    id 'com.android.application'
+}
+
+def buildNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1') as Integer
+
+android {
+    namespace 'vn.vicanhan.app'
+    compileSdk 34
+
+    defaultConfig {
+        applicationId 'vn.vicanhan.app'
+        minSdk 24
+        targetSdk 34
+        versionCode buildNo
+        versionName "v${buildNo}"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            // Ký bằng khóa debug để file cài được ngay, không cần tạo khóa riêng
+            signingConfig signingConfigs.debug
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
